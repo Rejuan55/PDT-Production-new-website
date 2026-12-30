@@ -21,18 +21,36 @@ export const SpotlightAndUpcoming: React.FC<SpotlightAndUpcomingProps> = ({
         id="spotlight"
         className="relative overflow-hidden bg-[#0E141B] text-[#F7F7F5]"
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(ellipse 65% 55% at 78% 45%, rgba(62, 108, 158, 0.24), transparent 65%), radial-gradient(ellipse 45% 45% at 15% 80%, rgba(200, 138, 59, 0.08), transparent 60%)',
-          }}
-        />
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <img
+            src={spotlightBook.backgroundImage}
+            alt=""
+            aria-hidden="true"
+            referrerPolicy="no-referrer"
+            className="h-full w-full object-cover opacity-[0.66] brightness-[0.94] contrast-[1.04]"
+            style={{ objectPosition: spotlightBook.bgPosition ?? '50% 45%' }}
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(ellipse 80% 76% at 64% 48%, rgba(7,16,32,0) 24%, rgba(7,16,32,0.5) 75%, rgba(6,12,24,0.82) 100%)',
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(90deg, rgba(7,16,32,0.84) 0%, rgba(7,16,32,0.60) 48%, rgba(7,16,32,0.22) 82%, rgba(7,16,32,0.38) 100%)',
+            }}
+          />
+        </div>
         <div className="relative z-10 mx-auto max-w-7xl px-5 py-16 sm:px-6 sm:py-24 lg:px-10 lg:py-32">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-12 md:gap-8 lg:gap-16">
             {/* Editorial copy */}
-            <div className="lg:col-span-7">
+            <div className="md:col-span-7">
               <p className="mb-3 text-[13px] font-medium tracking-wide text-[#D4A056]">
                 Featured · Spotlight Titles of the Month
               </p>
@@ -85,7 +103,7 @@ export const SpotlightAndUpcoming: React.FC<SpotlightAndUpcomingProps> = ({
             </div>
 
             {/* Clean borderless 3D hardcover book display */}
-            <div className="lg:col-span-5 flex justify-center">
+            <div className="md:col-span-5 flex justify-center">
               <div className="group w-full max-w-[260px] sm:max-w-[320px]">
                 <BookHardcover
                   src={spotlightBook.cover}
@@ -101,65 +119,72 @@ export const SpotlightAndUpcoming: React.FC<SpotlightAndUpcomingProps> = ({
         </div>
       </section>
 
-      {/* Upcoming Horizon — Currently Underway (Sounds Of Silence ONLY, crossed-out image removed!) */}
-      <section className="relative overflow-hidden bg-[#121615] text-[#F7F7F5]">
-        <div className="pointer-events-none absolute inset-0">
+      {/* Upcoming Horizon — Warm Cream Musical Showcase with soft 68% artwork & feathered vignette */}
+      <section className="relative overflow-hidden bg-[#FFF6E2] text-[#141D30]">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <img
-            src="/images/bookshop-bg.jpg"
+            src={upcomingBook.backgroundImage}
             alt=""
             aria-hidden="true"
             referrerPolicy="no-referrer"
-            className="h-full w-full object-cover object-center opacity-16"
+            className="h-full w-full object-cover opacity-[0.68]"
+            style={{ objectPosition: upcomingBook.bgPosition ?? '50% 50%' }}
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#0E1312]/96 via-[#121615]/90 to-[#0E1312]/94"
+            className="absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(ellipse 84% 78% at 50% 50%, rgba(255,246,226,0) 30%, rgba(232,212,174,0.42) 78%, rgba(196,170,126,0.52) 100%)',
+            }}
           />
         </div>
 
         <div className="relative z-10 mx-auto max-w-7xl px-5 py-16 sm:px-6 sm:py-24 lg:px-10 lg:py-28">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-12 md:gap-8 lg:gap-16">
             {/* Single clean borderless hardcover for Sounds Of Silence */}
-            <div className="lg:col-span-5 flex justify-center">
-              <div className="group w-full max-w-[260px] sm:max-w-[310px]">
+            <div className="md:col-span-5 flex justify-center">
+              <div className="group w-full max-w-[260px] sm:max-w-[290px] md:max-w-[260px] lg:max-w-[310px]">
                 <BookHardcover
                   src={upcomingBook.cover}
                   alt="Sounds Of Silence by Peter D. Tutty"
                   interactiveTilt
                   maxTilt={9}
                   onClick={() => onInspectBook(upcomingBook)}
-                  className="shadow-[0_32px_76px_rgba(0,0,0,0.68)]"
+                  className="shadow-[0_28px_64px_rgba(20,29,48,0.28)]"
                 />
               </div>
             </div>
 
-            {/* Editorial announcement */}
-            <div className="lg:col-span-7">
-              <p className="mb-3 text-[13px] font-medium tracking-wide text-[#D4A056]">
-                Latest · Currently Underway · Experience the Journey
-              </p>
-              <h2 className="font-display text-[clamp(2.3rem,3.8vw,3.4rem)] font-semibold leading-[1.08] text-white">
-                {upcomingBook.title}
-              </h2>
-              <p className="mt-2 text-[14px] text-[#B8C2BD] tabular-nums">
-                Coming in 2027 · {upcomingBook.genre}
-              </p>
-              <p className="mt-6 max-w-2xl text-[16px] leading-[1.75] text-[#D7DDD9]">
-                The Time Detectives Club returns, whisked away to an unrecognizable Sydney. As
-                they unravel the mystery of time tampering from 1833 to the present, they must
-                navigate history to save their future.
-              </p>
-              <div className="mt-8 flex flex-wrap items-center gap-5 border-t border-white/12 pt-6">
-                <button
-                  type="button"
-                  onClick={() => onInspectBook(upcomingBook)}
-                  className="group inline-flex items-center gap-2 rounded-sm border border-[#C88A3B]/80 px-6 py-3 text-[14px] font-medium text-[#E5C185] transition-all duration-200 hover:bg-[#C88A3B] hover:text-[#0B1110] cursor-pointer"
-                >
-                  Preview Upcoming Novel
-                </button>
-                <span className="text-[13px] text-[#9AA6A0] tabular-nums">
-                  Coming 2027 · Follow newsletter for launch updates
-                </span>
+            {/* Crisp editorial announcement framed gently for effortless contrast */}
+            <div className="md:col-span-7">
+              <div className="rounded-lg border border-[#8E662B]/18 bg-[#FFF9EC]/82 p-7 sm:p-9 backdrop-blur-sm shadow-[0_18px_48px_rgba(110,76,28,0.08)]">
+                <p className="mb-3 text-[13px] font-semibold tracking-wide text-[#B82534]">
+                  Latest · Currently Underway · Experience the Journey
+                </p>
+                <h2 className="font-display text-[clamp(2.3rem,3.8vw,3.4rem)] font-semibold leading-[1.08] text-[#141E32]">
+                  {upcomingBook.title}
+                </h2>
+                <p className="mt-2 text-[14px] font-medium text-[#465166] tabular-nums">
+                  Coming in 2027 · {upcomingBook.genre}
+                </p>
+                <p className="mt-5 max-w-2xl text-[16px] leading-[1.75] text-[#283244]">
+                  The Time Detectives Club returns, whisked away to an unrecognizable Sydney. As
+                  they unravel the mystery of time tampering from 1833 to the present, they must
+                  navigate history to save their future.
+                </p>
+                <div className="mt-8 flex flex-wrap items-center gap-5 border-t border-[#141E32]/12 pt-6">
+                  <button
+                    type="button"
+                    onClick={() => onInspectBook(upcomingBook)}
+                    className="group inline-flex items-center gap-2 rounded-sm bg-[#16223A] px-6 py-3 text-[14px] font-semibold text-[#FFF8E9] transition-all duration-200 hover:bg-[#B82534] hover:-translate-y-0.5 cursor-pointer"
+                  >
+                    Preview Upcoming Novel
+                  </button>
+                  <span className="text-[13px] text-[#465166] tabular-nums">
+                    Coming 2027 · Follow newsletter for launch updates
+                  </span>
+                </div>
               </div>
             </div>
           </div>

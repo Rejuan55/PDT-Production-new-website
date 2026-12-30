@@ -16,6 +16,10 @@ export interface BookItem {
   genre: string;
   categories: BookCategory[];
   cover: string;
+  backgroundImage: string;
+  bgPosition?: string;
+  bgBaseColor?: string;
+  isLightBackground?: boolean;
   cropMockupMargin?: boolean;
   isFeatured?: boolean;
   status: 'Pre-Order' | 'Available' | 'Coming 2027' | 'Coming 2030';
@@ -118,6 +122,9 @@ export const BOOKS: BookItem[] = [
     genre: 'Fantasy / Time Travel Mystery',
     categories: ['All', 'Time Travel'],
     cover: '/assets/aistudio/Sydney_07cf4431.jpg',
+    backgroundImage: '/assets/aistudio/Sydney_Enchanted_Forest_Clock_and_Serpent_fea68ed8.png',
+    bgPosition: '50% 42%',
+    bgBaseColor: '#0A1C16',
     isFeatured: true,
     status: 'Pre-Order',
     audience: 'Ages 9–14 · NZ English Edition',
@@ -145,6 +152,9 @@ export const BOOKS: BookItem[] = [
     genre: 'Fantasy / Time Travel Mystery',
     categories: ['All', 'Time Travel'],
     cover: '/assets/aistudio/Arrowtown_98b59abc.jpg',
+    backgroundImage: '/assets/aistudio/Arrowtown_Golden_Serpent_Around_the_Clock_374664b2.png',
+    bgPosition: '52% 40%',
+    bgBaseColor: '#1B1107',
     status: 'Available',
     rating: 4.8,
     ratingNote: '37 global ratings on Amazon',
@@ -168,6 +178,9 @@ export const BOOKS: BookItem[] = [
     genre: 'Sci-fi / Comedy',
     categories: ['All', 'Sci-Fi Comedy'],
     cover: '/assets/aistudio/This_Mortal_Star_4907ae60.jpg',
+    backgroundImage: '/assets/aistudio/This_Mortal_Star_Cosmic_Sunrise_Rocket_Launch_6c21d0b9.png',
+    bgPosition: '50% 45%',
+    bgBaseColor: '#071222',
     status: 'Available',
     rating: 3.7,
     audience: 'Adult Sci-Fi Comedy',
@@ -191,6 +204,9 @@ export const BOOKS: BookItem[] = [
     genre: 'Sci-fi / Comedy',
     categories: ['All', 'Sci-Fi Comedy'],
     cover: '/assets/aistudio/In_Case_Of_Emergency_8fdf043e.jpg',
+    backgroundImage: '/assets/aistudio/In_Case_of_Emergency_Levitating_Ruins_Beneath_Stormlight_fe53efe4.png',
+    bgPosition: '50% 42%',
+    bgBaseColor: '#0E1721',
     status: 'Available',
     rating: 3.7,
     audience: 'Adult Sci-Fi Comedy',
@@ -210,6 +226,10 @@ export const BOOKS: BookItem[] = [
     genre: 'Best Short Stories',
     categories: ['All', 'Short Stories'],
     cover: '/images/book-3.jpg',
+    backgroundImage: '/assets/aistudio/Gothic_Moonlit_Aardvark_Moonlit_Gothic_Castle_and_Enchanted_Tome_616f9f5e.png',
+    bgPosition: '50% 38%',
+    bgBaseColor: '#101520',
+    isLightBackground: false,
     cropMockupMargin: true,
     status: 'Available',
     rating: 4.1,
@@ -231,6 +251,10 @@ export const BOOKS: BookItem[] = [
     genre: 'Sci-fi / Comedy',
     categories: ['All', 'Sci-Fi Comedy', 'Upcoming'],
     cover: '/assets/aistudio/Sounds_of_Silence_0c650b3c.png',
+    backgroundImage: '/assets/aistudio/Sounds_of_Silence__Cream_Music_Notes_and_Trumpet_Background_923eb9d6.png',
+    bgPosition: '50% 50%',
+    bgBaseColor: '#FFF5DD',
+    isLightBackground: true,
     status: 'Coming 2027',
     tagline: 'Jack is back — and just in time to save music.',
     description: [
@@ -247,6 +271,9 @@ export const BOOKS: BookItem[] = [
     genre: 'Fantasy / Standalone Novel',
     categories: ['All', 'Upcoming'],
     cover: '/assets/aistudio/Nova_c3f626f9.png',
+    backgroundImage: '/assets/aistudio/Nova_Crimson_Cosmic_Nebula_Vista_003cc2ca.png',
+    bgPosition: '50% 50%',
+    bgBaseColor: '#13050C',
     status: 'Coming 2030',
     tagline: 'When stars end, worlds sometimes are born anew.',
     description: [

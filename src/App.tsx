@@ -24,6 +24,7 @@ export default function App() {
   const [trailerOpen, setTrailerOpen] = useState(false);
   const [msSignupOpen, setMsSignupOpen] = useState(false);
   const [newsletterOpen, setNewsletterOpen] = useState(false);
+  const [heroIsLight, setHeroIsLight] = useState(false);
 
   const sydney = BOOKS.find((b) => b.id === 'sydney')!;
   const arrowtown = BOOKS.find((b) => b.id === 'arrowtown')!;
@@ -32,14 +33,18 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#0B1110] text-[#141918]">
-      <Navbar onOpenNewsletter={() => setNewsletterOpen(true)} />
+      <Navbar
+        onOpenNewsletter={() => setNewsletterOpen(true)}
+        lightHero={heroIsLight}
+      />
 
       <main>
         <HeroSection
-          sydneyBook={sydney}
+          books={BOOKS}
           onInspectBook={setSelectedBook}
           onOpenTrailer={() => setTrailerOpen(true)}
           onOpenSamplePdf={() => setSamplePdfOpen(true)}
+          onThemeChange={setHeroIsLight}
         />
 
         <AboutSection />

@@ -17,9 +17,9 @@ export const AboutSection: React.FC = () => {
     >
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-6 sm:py-24 lg:px-10 lg:py-32">
         {/* Top split: Offset-framed Portrait & Story */}
-        <div className="grid grid-cols-1 items-stretch gap-9 sm:gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="grid grid-cols-1 items-stretch gap-9 sm:gap-10 md:grid-cols-12 md:gap-8 lg:gap-16">
           {/* Portrait frame with architectural gold offset */}
-          <div className="lg:col-span-5">
+          <div className="md:col-span-5">
             <div className="relative h-full">
               <div
                 aria-hidden="true"
@@ -51,7 +51,7 @@ export const AboutSection: React.FC = () => {
           </div>
 
           {/* Editorial bio */}
-          <div className="lg:col-span-7 flex flex-col justify-center">
+          <div className="md:col-span-7 flex flex-col justify-center">
             <p className="mb-3 text-[13px] font-medium tracking-wide text-[#8A5312]">
               About the Author
             </p>
@@ -139,10 +139,10 @@ export const AboutSection: React.FC = () => {
 
         {/* Why Choose Peter's Books? — Contrast Monograph Anchor */}
         <div className="mt-20 overflow-hidden rounded-sm border border-[#141918]/12 bg-[#111917] text-[#F7F7F5] shadow-[0_28px_68px_rgba(15,23,21,0.16)]">
-          <div className="grid grid-cols-1 lg:grid-cols-12">
+          <div className="grid grid-cols-1 md:grid-cols-12">
             {/* Dark intro panel with subtle gold ambient light */}
             <div
-              className="lg:col-span-5 flex flex-col justify-between p-8 sm:p-11 border-b lg:border-b-0 lg:border-r border-white/10"
+              className="md:col-span-5 flex flex-col justify-between p-7 sm:p-9 lg:p-11 border-b md:border-b-0 md:border-r border-white/10"
               style={{
                 background:
                   'radial-gradient(ellipse 80% 70% at 15% 15%, rgba(200, 138, 59, 0.16), transparent 65%)',
@@ -164,7 +164,7 @@ export const AboutSection: React.FC = () => {
             </div>
 
             {/* Paired refined cards */}
-            <div className="lg:col-span-7 grid grid-cols-1 divide-y divide-white/10 sm:grid-cols-2 sm:divide-y-0 sm:divide-x">
+            <div className="md:col-span-7 grid grid-cols-1 divide-y divide-white/10 sm:grid-cols-2 sm:divide-y-0 sm:divide-x">
               {WHY_CHOOSE_ITEMS.map((item, idx) => (
                 <div
                   key={item.title}

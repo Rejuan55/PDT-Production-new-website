@@ -31,7 +31,7 @@ export const LibrarySection: React.FC<LibrarySectionProps> = ({ books, onInspect
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         {/* Section header */}
-        <div className="flex flex-col gap-6 border-b border-[#141918]/12 pb-7 sm:pb-10 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
+        <div className="flex flex-col gap-6 border-b border-[#141918]/12 pb-7 sm:pb-10 md:flex-row md:items-end md:justify-between md:gap-6 lg:gap-8">
           <div className="max-w-2xl">
             <p className="mb-2 text-[12px] sm:text-[13px] font-medium tracking-wide text-[#8A5312]">
               Latest Book Release · Complete Bibliography
@@ -76,8 +76,8 @@ export const LibrarySection: React.FC<LibrarySectionProps> = ({ books, onInspect
           </div>
         </div>
 
-        {/* Clean borderless editorial bookstore grid: 2-col mobile, 3-col tablet, 4-col desktop */}
-        <div className="mt-10 sm:mt-14 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-7 sm:gap-y-12 lg:grid-cols-3 lg:gap-x-8 xl:grid-cols-4">
+        {/* Clean borderless editorial bookstore grid: 2-col mobile, 3-col iPad portrait, 4-col iPad landscape/desktop */}
+        <div className="mt-10 sm:mt-14 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 sm:gap-y-12 md:grid-cols-3 md:gap-x-7 lg:grid-cols-4 lg:gap-x-8">
           {filteredBooks.map((book) => {
             const isUpcoming =
               book.status === 'Coming 2027' || book.status === 'Coming 2030';

@@ -24,24 +24,24 @@ export const FeaturedReleases: React.FC<FeaturedReleasesProps> = ({
           SYDNEY — Seamless Full-Bleed Cinema Showcase
          ================================================================ */}
       <section className="relative overflow-hidden bg-[#08100E] text-[#F7F7F5]">
-        {/* Full-bleed artwork pinned across the top-to-mid section, melting seamlessly into solid #08100E */}
+        {/* Full-bleed Sydney banner melting seamlessly into solid #08100E */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[520px] sm:h-[620px] lg:h-[690px] overflow-hidden"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[540px] sm:h-[640px] lg:h-[700px] overflow-hidden"
         >
           <img
-            src="/images/bg-artwork-1.png"
+            src={sydney.backgroundImage}
             alt=""
             referrerPolicy="no-referrer"
-            className="h-full w-full object-cover object-[42%_22%] brightness-[1.03] contrast-[1.05]"
+            className="h-full w-full object-cover object-[50%_30%] brightness-[1.0] contrast-[1.04]"
           />
-          <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#08100E]/75 to-transparent" />
-          <div className="absolute inset-y-0 left-0 w-full lg:w-[68%] bg-gradient-to-r from-[#08100E]/78 via-[#08100E]/42 to-transparent" />
+          <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#08100E]/68 to-transparent" />
+          <div className="absolute inset-y-0 left-0 w-full md:w-[68%] bg-gradient-to-r from-[#08100E]/68 via-[#08100E]/36 to-transparent" />
           <div
             className="absolute inset-x-0 bottom-0 h-[72%]"
             style={{
               background:
-                'linear-gradient(to bottom, rgba(8,16,14,0) 0%, rgba(8,16,14,0.28) 32%, rgba(8,16,14,0.72) 64%, rgba(8,16,14,0.95) 85%, #08100E 100%)',
+                'linear-gradient(to bottom, rgba(8,16,14,0) 0%, rgba(8,16,14,0.28) 32%, rgba(8,16,14,0.74) 64%, rgba(8,16,14,0.95) 85%, #08100E 100%)',
             }}
           />
         </div>
@@ -57,10 +57,10 @@ export const FeaturedReleases: React.FC<FeaturedReleasesProps> = ({
           </div>
 
           {/* Single unified grid so synopsis sits tightly beneath the dossier with ZERO gap */}
-          <div className="mt-10 sm:mt-14 lg:mt-16 grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="mt-10 sm:mt-14 lg:mt-16 grid grid-cols-1 items-start gap-9 md:grid-cols-12 md:gap-8 lg:gap-14">
             {/* Left column: 3D Floating hardcover + caption */}
-            <div className="order-1 lg:col-span-4 flex flex-col items-center lg:items-start lg:pt-2">
-              <div className="w-full max-w-[225px] sm:max-w-[285px] lg:max-w-[305px] group">
+            <div className="order-1 md:col-span-4 flex flex-col items-center md:items-start md:pt-2">
+              <div className="w-full max-w-[225px] sm:max-w-[260px] md:max-w-[235px] lg:max-w-[305px] group">
                 <BookHardcover
                   src={sydney.cover}
                   alt="Sydney — The Time Detectives Club hardcover"
@@ -70,21 +70,21 @@ export const FeaturedReleases: React.FC<FeaturedReleasesProps> = ({
                   className="shadow-[0_32px_80px_rgba(0,0,0,0.82)]"
                 />
               </div>
-              <div className="mt-6 flex w-full max-w-[310px] flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-1 border-t border-white/12 pt-4 text-[13px] text-[#BFCBC5] tabular-nums">
+              <div className="mt-6 flex w-full max-w-[310px] flex-wrap items-center justify-center md:justify-start gap-x-3 gap-y-1 border-t border-white/12 pt-4 text-[13px] text-[#BFCBC5] tabular-nums">
                 <span className="font-medium text-[#E5C185]">Pre-Order Open</span>
                 <span aria-hidden="true">·</span>
                 <span>Ages 9–14</span>
                 <span aria-hidden="true">·</span>
                 <span>NZ English</span>
               </div>
-              <p className="mt-3 hidden lg:block max-w-[310px] text-[13.5px] leading-relaxed text-[#A3B1AA]">
+              <p className="mt-3 hidden md:block max-w-[310px] text-[13px] lg:text-[13.5px] leading-relaxed text-[#A3B1AA]">
                 A fast-paced, magical time-travel adventure from Peter D. Tutty. Preview the
                 opening chapters free or watch the official book trailer.
               </p>
             </div>
 
             {/* Right column: Title + Dossier + Synopsis + CTAs stacked tightly */}
-            <div className="order-2 lg:col-span-8">
+            <div className="order-2 md:col-span-8">
               <p className="mb-3 text-[13px] font-medium tracking-wide text-[#E5C185] drop-shadow-[0_1px_6px_rgba(0,0,0,0.8)]">
                 Latest Release · Pre-Order Available · {sydney.audience}
               </p>
@@ -170,24 +170,24 @@ export const FeaturedReleases: React.FC<FeaturedReleasesProps> = ({
           ARROWTOWN — Seamless Golden Dragon Cinema Showcase
          ================================================================ */}
       <section className="relative overflow-hidden bg-[#120D06] text-[#F7F7F5]">
-        {/* Full-bleed golden dragon artwork fading silky-smoothly into #120D06 */}
+        {/* Full-bleed Arrowtown golden dragon banner fading smoothly into #120D06 */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[540px] sm:h-[640px] lg:h-[710px] overflow-hidden"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[560px] sm:h-[650px] lg:h-[720px] overflow-hidden"
         >
           <img
-            src="/images/book-cover-bg.png"
+            src={arrowtown.backgroundImage}
             alt=""
             referrerPolicy="no-referrer"
-            className="h-full w-full object-cover object-[50%_24%] brightness-[1.03] contrast-[1.04]"
+            className="h-full w-full object-cover object-[52%_30%] brightness-[1.0] contrast-[1.04]"
           />
-          <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#120D06]/72 to-transparent" />
-          <div className="absolute inset-y-0 left-0 w-full lg:w-[68%] bg-gradient-to-r from-[#120D06]/80 via-[#120D06]/42 to-transparent" />
+          <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#120D06]/68 to-transparent" />
+          <div className="absolute inset-y-0 left-0 w-full md:w-[68%] bg-gradient-to-r from-[#120D06]/72 via-[#120D06]/38 to-transparent" />
           <div
             className="absolute inset-x-0 bottom-0 h-[72%]"
             style={{
               background:
-                'linear-gradient(to bottom, rgba(18,13,6,0) 0%, rgba(18,13,6,0.28) 30%, rgba(18,13,6,0.74) 62%, rgba(18,13,6,0.95) 84%, #120D06 100%)',
+                'linear-gradient(to bottom, rgba(18,13,6,0) 0%, rgba(18,13,6,0.28) 32%, rgba(18,13,6,0.74) 64%, rgba(18,13,6,0.95) 85%, #120D06 100%)',
             }}
           />
         </div>
@@ -203,9 +203,9 @@ export const FeaturedReleases: React.FC<FeaturedReleasesProps> = ({
           </div>
 
           {/* Single unified grid so synopsis sits tightly beneath the dossier with ZERO gap */}
-          <div className="mt-10 sm:mt-14 lg:mt-16 grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="mt-10 sm:mt-14 lg:mt-16 grid grid-cols-1 items-start gap-9 md:grid-cols-12 md:gap-8 lg:gap-14">
             {/* Left column: Title + Dossier + Synopsis + CTAs stacked tightly */}
-            <div className="order-2 lg:order-1 lg:col-span-8">
+            <div className="order-2 md:order-1 md:col-span-8">
               <div className="mb-3 flex flex-wrap items-center gap-3 text-[13px] font-medium text-[#F2CB82] drop-shadow-[0_1px_6px_rgba(0,0,0,0.82)]">
                 <span>Recent Book · Bestselling Debut</span>
                 <span aria-hidden="true">·</span>
@@ -272,8 +272,8 @@ export const FeaturedReleases: React.FC<FeaturedReleasesProps> = ({
             </div>
 
             {/* Right column: 3D Floating hardcover + caption */}
-            <div className="order-1 lg:order-2 lg:col-span-4 flex flex-col items-center lg:items-end lg:pt-2">
-              <div className="w-full max-w-[225px] sm:max-w-[285px] lg:max-w-[305px] group">
+            <div className="order-1 md:order-2 md:col-span-4 flex flex-col items-center md:items-end md:pt-2">
+              <div className="w-full max-w-[225px] sm:max-w-[260px] md:max-w-[235px] lg:max-w-[305px] group">
                 <BookHardcover
                   src={arrowtown.cover}
                   alt="Arrowtown — The Time Detectives Club cover"
@@ -283,14 +283,14 @@ export const FeaturedReleases: React.FC<FeaturedReleasesProps> = ({
                   className="shadow-[0_32px_80px_rgba(0,0,0,0.85)]"
                 />
               </div>
-              <div className="mt-6 flex w-full max-w-[310px] flex-wrap items-center justify-center lg:justify-end gap-x-3 gap-y-1 border-t border-[#D4A056]/22 pt-4 text-[13px] text-[#E3D4BC] tabular-nums">
+              <div className="mt-6 flex w-full max-w-[310px] flex-wrap items-center justify-center md:justify-end gap-x-3 gap-y-1 border-t border-[#D4A056]/22 pt-4 text-[13px] text-[#E3D4BC] tabular-nums">
                 <span className="font-medium text-[#F2CB82]">Available Now</span>
                 <span aria-hidden="true">·</span>
                 <span>Ages 9–14</span>
                 <span aria-hidden="true">·</span>
                 <span>4.8 ★</span>
               </div>
-              <p className="mt-3 hidden lg:block max-w-[310px] text-right text-[13.5px] leading-relaxed text-[#C2AF92]">
+              <p className="mt-3 hidden md:block max-w-[310px] text-right text-[13px] lg:text-[13.5px] leading-relaxed text-[#C2AF92]">
                 The adventure that launched The Time Detectives Club—history, treasure, and a
                 race through 1866 Arrowtown.
               </p>

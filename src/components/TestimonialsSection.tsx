@@ -18,17 +18,17 @@ export const TestimonialsSection: React.FC = () => {
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
         {/* Top split: Editorial title + Sculptural Obsidian Rating Card */}
-        <div className="grid grid-cols-1 items-center gap-8 border-b border-[#141918]/14 pb-12 lg:grid-cols-12">
-          <div className="lg:col-span-8">
+        <div className="grid grid-cols-1 items-center gap-8 border-b border-[#141918]/14 pb-12 md:grid-cols-12">
+          <div className="md:col-span-8">
             <p className="mb-3 text-[13px] font-medium tracking-wide text-[#8A5312]">
               Testimonials · Reader Voices
             </p>
-            <h2 className="font-display text-[clamp(2.35rem,3.8vw,3.45rem)] font-semibold leading-[1.06] text-[#141918]">
+            <h2 className="font-display text-[clamp(2.2rem,3.6vw,3.45rem)] font-semibold leading-[1.06] text-[#141918]">
               Hear from our satisfied readers about Peter D. Tutty’s unforgettable storytelling.
             </h2>
           </div>
 
-          <div className="lg:col-span-4 lg:flex lg:justify-end">
+          <div className="md:col-span-4 md:flex md:justify-end">
             <div className="inline-flex w-full max-w-xs items-center justify-between gap-6 rounded-sm border border-[#C88A3B]/35 bg-[#121917] px-7 py-6 text-[#F7F7F5] shadow-[0_20px_44px_rgba(15,23,21,0.18)]">
               <div>
                 <div className="flex items-baseline gap-1.5">

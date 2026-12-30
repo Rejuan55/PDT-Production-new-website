@@ -63,17 +63,17 @@ export const NewsletterContactSection: React.FC = () => {
       <div className="relative z-10 mx-auto max-w-7xl px-5 py-16 sm:px-6 sm:py-24 lg:px-10 lg:py-32">
         {/* Newsletter Band */}
         <div className="mb-14 sm:mb-20 border-b border-white/12 pb-14 sm:pb-20">
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-6">
+          <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12">
+            <div className="md:col-span-6">
               <p className="mb-3 text-[13px] font-medium tracking-wide text-[#D4A056]">
                 Reader Dispatches
               </p>
-              <h2 className="font-display text-[clamp(2.2rem,3.6vw,3.2rem)] font-semibold leading-[1.08] text-white">
+              <h2 className="font-display text-[clamp(2rem,3.4vw,3.2rem)] font-semibold leading-[1.08] text-white">
                 Sign Up for The Newsletters for Updates on Writing, Tour, and More
               </h2>
             </div>
 
-            <div className="lg:col-span-6">
+            <div className="md:col-span-6">
               {newsletterStatus === 'success' ? (
                 <div className="flex items-start gap-3 rounded-sm border border-[#C88A3B]/45 bg-[#18201E]/90 p-5 text-[#E5EAE7]">
                   <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#D4A056]" />
@@ -125,15 +125,15 @@ export const NewsletterContactSection: React.FC = () => {
         </div>
 
         {/* Contact Section (full content from Contact Page/index.html) */}
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-8 lg:gap-16">
+          <div className="md:col-span-5">
             <p className="mb-3 text-[13px] font-medium tracking-wide text-[#D4A056]">
               Get In Touch
             </p>
-            <h2 className="font-display text-[clamp(2.2rem,3.6vw,3.15rem)] font-semibold leading-[1.08] text-white">
+            <h2 className="font-display text-[clamp(2rem,3.4vw,3.15rem)] font-semibold leading-[1.08] text-white">
               Have a Question? Contact Us
             </h2>
-            <p className="mt-5 text-[15.5px] leading-[1.72] text-[#CED5D1]">
+            <p className="mt-5 text-[15px] lg:text-[15.5px] leading-[1.72] text-[#CED5D1]">
               Contact us directly with any queries, business offers, movie deals or television
               series suggestions. Messages directed at Peter D. Tutty directly can be left through
               this form as well.
@@ -145,7 +145,7 @@ export const NewsletterContactSection: React.FC = () => {
               </p>
               <a
                 href={`mailto:${SITE_META.email}`}
-                className="editorial-link mt-2 inline-flex items-center gap-2.5 text-[17px] font-medium text-[#E5C185] hover:text-white"
+                className="editorial-link mt-2 inline-flex items-center gap-2.5 text-[16px] lg:text-[17px] font-medium text-[#E5C185] hover:text-white"
               >
                 <Mail className="h-4 w-4" />
                 {SITE_META.email}
@@ -153,7 +153,7 @@ export const NewsletterContactSection: React.FC = () => {
             </div>
           </div>
 
-          <div className="lg:col-span-7">
+          <div className="md:col-span-7">
             <div className="rounded-sm border border-white/12 bg-[#141918]/88 p-5 backdrop-blur-md sm:p-9">
               {contactSubmitted ? (
                 <div className="py-8 text-center">

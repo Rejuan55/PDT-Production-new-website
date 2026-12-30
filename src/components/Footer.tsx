@@ -6,9 +6,9 @@ export const Footer: React.FC = () => {
   return (
     <footer className="border-t border-white/10 bg-[#090C0B] text-[#C8D0CC]">
       <div className="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-20">
-        <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 md:grid-cols-12 md:gap-8 lg:gap-12">
           {/* Brand column */}
-          <div className="lg:col-span-4">
+          <div className="md:col-span-4">
             <a
               href="#home"
               className="font-display text-3xl font-semibold tracking-wide text-white"
@@ -21,7 +21,7 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Navigation */}
-          <div className="lg:col-span-2">
+          <div className="md:col-span-2">
             <h3 className="font-display text-lg font-semibold text-white">Navigation</h3>
             <ul className="mt-4 space-y-2.5 text-[14px]">
               <li>
@@ -43,7 +43,7 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Contact Info */}
-          <div className="lg:col-span-3">
+          <div className="md:col-span-3">
             <h3 className="font-display text-lg font-semibold text-white">Contact Info</h3>
             <div className="mt-4 space-y-2.5 text-[14px]">
               <p className="text-[#94A099]">Email</p>
@@ -57,7 +57,7 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Social Profiles */}
-          <div className="lg:col-span-3">
+          <div className="md:col-span-3">
             <h3 className="font-display text-lg font-semibold text-white">Follow Peter</h3>
             <ul className="mt-4 grid grid-cols-2 gap-y-2.5 gap-x-4 text-[14px]">
               {SOCIAL_LINKS.map((social) => (
