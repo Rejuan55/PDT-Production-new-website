@@ -1,0 +1,95 @@
+import React from 'react';
+import { ArrowRight } from 'lucide-react';
+import { MS_PROJECT } from '../data/siteContent';
+import { InteractiveTiltBook } from './InteractiveTiltBook';
+
+interface MsProjectSectionProps {
+  onOpenMsSignup: () => void;
+}
+
+export const MsProjectSection: React.FC<MsProjectSectionProps> = ({
+  onOpenMsSignup,
+}) => {
+  return (
+    <section
+      id="health"
+      className="relative overflow-hidden bg-[#0D0C0B] text-[#F5EFE6]"
+    >
+      {/* Subtle warm ribbon glow matching the My Story cover */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 50% 60% at 22% 50%, rgba(217, 107, 39, 0.16), transparent 65%)',
+        }}
+      />
+
+      <div className="relative z-10 mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Book cover art */}
+          <div className="lg:col-span-5 flex justify-center">
+            <div className="w-full max-w-[360px]">
+              <InteractiveTiltBook
+                src={MS_PROJECT.cover}
+                alt="My Story — A collection of life experiences from people with MS, caregivers and businesses"
+                maxTilt={8}
+                onClick={onOpenMsSignup}
+                imgClassName="rounded-sm shadow-[0_32px_72px_rgba(0,0,0,0.75)] ring-1 ring-[#D96B27]/25"
+              />
+            </div>
+          </div>
+
+          {/* Story copy */}
+          <div className="lg:col-span-7">
+            <p className="mb-3 text-[13px] font-medium tracking-wide text-[#E68A4C]">
+              {MS_PROJECT.kicker}
+            </p>
+            <h2 className="font-display text-[clamp(2.25rem,3.8vw,3.35rem)] font-semibold leading-[1.08] text-white">
+              {MS_PROJECT.headline}
+            </h2>
+
+            <div className="mt-7 space-y-5 text-[15.5px] leading-[1.78] text-[#DED5C8]">
+              <p>
+                <strong className="font-semibold text-white">
+                  {MS_PROJECT.paragraphs[0].strongLead}
+                </strong>{' '}
+                <span className="underline decoration-[#D96B27] underline-offset-4 text-white">
+                  {MS_PROJECT.paragraphs[0].underlineLead}
+                </span>{' '}
+                {MS_PROJECT.paragraphs[0].body}
+              </p>
+
+              <p>
+                <strong className="font-semibold text-white">
+                  {MS_PROJECT.paragraphs[1].strongLead}
+                </strong>{' '}
+                {MS_PROJECT.paragraphs[1].body}
+              </p>
+            </div>
+
+            <div className="mt-7 rounded-sm border border-[#D96B27]/25 bg-[#161311]/90 p-6">
+              <p className="text-[14px] leading-[1.7] text-[#C9BFB1]">
+                {MS_PROJECT.disclaimer}
+              </p>
+            </div>
+
+            <div className="mt-9 flex flex-wrap items-center gap-5">
+              <button
+                type="button"
+                onClick={onOpenMsSignup}
+                className="group inline-flex items-center gap-2.5 rounded-sm bg-[#D96B27] px-7 py-3.5 text-[14px] font-semibold text-white transition-all duration-200 hover:bg-[#E77B38] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(217,107,39,0.32)] cursor-pointer whitespace-nowrap"
+              >
+                Sign Up to Share Your Story
+                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+              </button>
+              <span className="text-[13px] text-[#B3A89A]">
+                Starting in Auckland · Supporting Auckland MS
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};

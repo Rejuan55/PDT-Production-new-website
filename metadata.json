@@ -1,0 +1,6 @@
+{
+  "name": "Peter D. Tutty — Official Author Website",
+  "description": "Discover the worlds of New Zealand author Peter D. Tutty: The Time Detectives Club, sci-fi comedy novels, short stories, and the MS Story community project.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
