@@ -83,12 +83,12 @@ export const BookDetailModal: React.FC<BookDetailModalProps> = ({
   return (
     <ModalShell open={Boolean(book)} onClose={onClose} title={book.title}>
       <div className="grid grid-cols-1 gap-8 p-6 sm:p-10 md:grid-cols-12">
-        <div className="md:col-span-5 flex items-center justify-center rounded-sm bg-[#F8F8F6] p-6">
+        <div className="md:col-span-5 flex items-center justify-center overflow-hidden rounded-sm bg-[#F8F8F6] p-2">
           <img
             src={book.cover}
             alt={`${book.title} book cover`}
             referrerPolicy="no-referrer"
-            className="max-h-[380px] w-auto object-contain mix-blend-multiply"
+            className="max-h-[360px] w-auto object-contain mix-blend-multiply scale-[1.22]"
           />
         </div>
 

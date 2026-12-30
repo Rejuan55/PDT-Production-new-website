@@ -4,7 +4,7 @@ import { TESTIMONIALS } from '../data/siteContent';
 
 export const TestimonialsSection: React.FC = () => {
   return (
-    <section className="bg-editorial-linen relative overflow-hidden text-[#141918] py-24 lg:py-32">
+    <section className="bg-editorial-linen relative overflow-hidden text-[#141918] py-16 sm:py-24 lg:py-32">
       {/* Ultra-tasteful faint desk library texture for warmth & depth */}
       <div className="pointer-events-none absolute inset-0">
         <img
@@ -16,7 +16,7 @@ export const TestimonialsSection: React.FC = () => {
         />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10">
+      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
         {/* Top split: Editorial title + Sculptural Obsidian Rating Card */}
         <div className="grid grid-cols-1 items-center gap-8 border-b border-[#141918]/14 pb-12 lg:grid-cols-12">
           <div className="lg:col-span-8">
@@ -61,11 +61,11 @@ export const TestimonialsSection: React.FC = () => {
         </div>
 
         {/* 3-column luxury reader quote plates */}
-        <div className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-3">
+        <div className="mt-9 sm:mt-12 grid grid-cols-1 gap-5 sm:gap-7 md:grid-cols-3">
           {TESTIMONIALS.map((item) => (
             <figure
               key={item.id}
-              className="group relative flex h-full flex-col justify-between rounded-sm border border-[#141918]/12 bg-white/95 p-8 shadow-[0_14px_38px_rgba(15,23,21,0.06)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-[#C88A3B]/75 hover:bg-white hover:shadow-[0_28px_56px_rgba(15,23,21,0.12)]"
+              className="group relative flex h-full flex-col justify-between rounded-sm border border-[#141918]/12 bg-white/95 p-6 sm:p-8 shadow-[0_14px_38px_rgba(15,23,21,0.06)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-[#C88A3B]/75 hover:bg-white hover:shadow-[0_28px_56px_rgba(15,23,21,0.12)]"
             >
               <div>
                 <div className="mb-6 flex items-center justify-between">

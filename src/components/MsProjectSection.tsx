@@ -25,11 +25,11 @@ export const MsProjectSection: React.FC<MsProjectSectionProps> = ({
         }}
       />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+      <div className="relative z-10 mx-auto max-w-7xl px-5 py-16 sm:px-6 sm:py-24 lg:px-10 lg:py-32">
+        <div className="grid grid-cols-1 items-center gap-9 sm:gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Book cover art */}
           <div className="lg:col-span-5 flex justify-center">
-            <div className="w-full max-w-[360px]">
+            <div className="w-full max-w-[260px] sm:max-w-[340px] lg:max-w-[360px]">
               <InteractiveTiltBook
                 src={MS_PROJECT.cover}
                 alt="My Story — A collection of life experiences from people with MS, caregivers and businesses"

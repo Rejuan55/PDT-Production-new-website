@@ -27,7 +27,7 @@ export const FeaturedReleases: React.FC<FeaturedReleasesProps> = ({
         {/* Full-bleed artwork pinned across the top-to-mid section, melting seamlessly into solid #08100E */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[560px] sm:h-[680px] lg:h-[780px] overflow-hidden"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[520px] sm:h-[620px] lg:h-[690px] overflow-hidden"
         >
           <img
             src="/images/bg-artwork-1.png"
@@ -36,21 +36,21 @@ export const FeaturedReleases: React.FC<FeaturedReleasesProps> = ({
             className="h-full w-full object-cover object-[42%_22%] brightness-[1.03] contrast-[1.05]"
           />
           {/* Subtle top edge feather */}
-          <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#08100E]/70 to-transparent" />
+          <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#08100E]/75 to-transparent" />
           {/* Left-edge gentle vignette so overlaid text has crisp 4.5:1+ contrast */}
-          <div className="absolute inset-y-0 left-0 w-full lg:w-[62%] bg-gradient-to-r from-[#08100E]/72 via-[#08100E]/32 to-transparent" />
+          <div className="absolute inset-y-0 left-0 w-full lg:w-[68%] bg-gradient-to-r from-[#08100E]/78 via-[#08100E]/42 to-transparent" />
           {/* Silky multi-stop bottom fade melting straight into #08100E with zero seam */}
           <div
             className="absolute inset-x-0 bottom-0 h-[72%]"
             style={{
               background:
-                'linear-gradient(to bottom, rgba(8,16,14,0) 0%, rgba(8,16,14,0.22) 34%, rgba(8,16,14,0.68) 64%, rgba(8,16,14,0.94) 85%, #08100E 100%)',
+                'linear-gradient(to bottom, rgba(8,16,14,0) 0%, rgba(8,16,14,0.28) 32%, rgba(8,16,14,0.72) 64%, rgba(8,16,14,0.95) 85%, #08100E 100%)',
             }}
           />
         </div>
 
         {/* Content floating directly inside the atmospheric scene */}
-        <div className="relative z-10 mx-auto max-w-7xl px-6 pt-12 pb-24 lg:px-10 lg:pt-16 lg:pb-32">
+        <div className="relative z-10 mx-auto max-w-7xl px-6 pt-10 pb-24 lg:px-10 lg:pt-12 lg:pb-32">
           {/* Quiet top corner series markers */}
           <div className="flex items-center justify-between text-[12.5px] font-medium tracking-wide drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
             <span className="text-[#F3E9D6]">The Time Detectives Club · Book II</span>
@@ -59,8 +59,8 @@ export const FeaturedReleases: React.FC<FeaturedReleasesProps> = ({
             </span>
           </div>
 
-          {/* Balanced showcase split sitting cleanly over the fading artwork */}
-          <div className="mt-28 sm:mt-40 lg:mt-48 grid grid-cols-1 items-end gap-10 lg:grid-cols-12 lg:gap-14">
+          {/* Balanced showcase split raised into the artwork frame */}
+          <div className="mt-10 sm:mt-14 lg:mt-16 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
             {/* Title & tagline sitting on the silky fade zone — serpent head stays open above! */}
             <div className="order-2 lg:order-2 lg:col-span-8">
               <p className="mb-3 text-[13px] font-medium tracking-wide text-[#E5C185] drop-shadow-[0_1px_6px_rgba(0,0,0,0.8)]">
@@ -95,7 +95,7 @@ export const FeaturedReleases: React.FC<FeaturedReleasesProps> = ({
 
             {/* 3D Floating hardcover rising gracefully into the lower-left fade */}
             <div className="order-1 lg:order-1 lg:col-span-4 flex flex-col items-center lg:items-start">
-              <div className="w-full max-w-[290px] sm:max-w-[310px] book-sheen group">
+              <div className="w-full max-w-[225px] sm:max-w-[290px] lg:max-w-[310px] book-sheen group">
                 <InteractiveTiltBook
                   src="/images/book-7-sydney.png"
                   alt="Sydney — The Time Detectives Club hardcover"
@@ -182,7 +182,7 @@ export const FeaturedReleases: React.FC<FeaturedReleasesProps> = ({
         {/* Full-bleed golden dragon artwork fading silky-smoothly into #120D06 */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[580px] sm:h-[700px] lg:h-[820px] overflow-hidden"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[540px] sm:h-[640px] lg:h-[710px] overflow-hidden"
         >
           <img
             src="/images/book-cover-bg.png"
@@ -191,20 +191,20 @@ export const FeaturedReleases: React.FC<FeaturedReleasesProps> = ({
             className="h-full w-full object-cover object-[50%_24%] brightness-[1.03] contrast-[1.04]"
           />
           {/* Subtle top edge feather */}
-          <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#120D06]/65 to-transparent" />
-          {/* Gentle side shading to keep the boy's face & dragon head clear while supporting text */}
-          <div className="absolute inset-y-0 left-0 w-full lg:w-[58%] bg-gradient-to-r from-[#120D06]/68 via-[#120D06]/25 to-transparent" />
+          <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#120D06]/72 to-transparent" />
+          {/* Gentle side shading to keep the boy's face & dragon head clear while supporting raised text */}
+          <div className="absolute inset-y-0 left-0 w-full lg:w-[64%] bg-gradient-to-r from-[#120D06]/78 via-[#120D06]/36 to-transparent" />
           {/* Seamless multi-stop bottom fade melting directly into #120D06 */}
           <div
-            className="absolute inset-x-0 bottom-0 h-[70%]"
+            className="absolute inset-x-0 bottom-0 h-[72%]"
             style={{
               background:
-                'linear-gradient(to bottom, rgba(18,13,6,0) 0%, rgba(18,13,6,0.2) 32%, rgba(18,13,6,0.68) 62%, rgba(18,13,6,0.94) 84%, #120D06 100%)',
+                'linear-gradient(to bottom, rgba(18,13,6,0) 0%, rgba(18,13,6,0.26) 30%, rgba(18,13,6,0.72) 62%, rgba(18,13,6,0.95) 84%, #120D06 100%)',
             }}
           />
         </div>
 
-        <div className="relative z-10 mx-auto max-w-7xl px-6 pt-12 pb-24 lg:px-10 lg:pt-16 lg:pb-32">
+        <div className="relative z-10 mx-auto max-w-7xl px-6 pt-10 pb-24 lg:px-10 lg:pt-12 lg:pb-32">
           {/* Quiet top corner series markers */}
           <div className="flex items-center justify-between text-[12.5px] font-medium tracking-wide drop-shadow-[0_2px_10px_rgba(0,0,0,0.88)]">
             <span className="text-[#F6EBD8]">The Time Detectives Club · Book I</span>
@@ -214,8 +214,8 @@ export const FeaturedReleases: React.FC<FeaturedReleasesProps> = ({
             </span>
           </div>
 
-          {/* Balanced title & floating book sitting directly inside the atmospheric fade */}
-          <div className="mt-28 sm:mt-44 lg:mt-52 grid grid-cols-1 items-end gap-10 lg:grid-cols-12 lg:gap-14">
+          {/* Balanced title & floating book raised higher into the artwork frame */}
+          <div className="mt-10 sm:mt-14 lg:mt-16 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
             {/* Title on the left fading smoothly — boy & golden dragon shine brightly in center/right! */}
             <div className="order-2 lg:order-1 lg:col-span-8">
               <div className="mb-3 flex flex-wrap items-center gap-3 text-[13px] font-medium text-[#F2CB82] drop-shadow-[0_1px_6px_rgba(0,0,0,0.82)]">
@@ -253,7 +253,7 @@ export const FeaturedReleases: React.FC<FeaturedReleasesProps> = ({
 
             {/* 3D Floating hardcover on right */}
             <div className="order-1 lg:order-2 lg:col-span-4 flex flex-col items-center lg:items-end">
-              <div className="w-full max-w-[290px] sm:max-w-[310px] book-sheen group">
+              <div className="w-full max-w-[225px] sm:max-w-[290px] lg:max-w-[310px] book-sheen group">
                 <InteractiveTiltBook
                   src="/images/book-4-cream.jpg"
                   alt="Arrowtown — The Time Detectives Club cover"

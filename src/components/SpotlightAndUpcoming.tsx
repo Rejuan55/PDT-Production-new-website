@@ -88,14 +88,14 @@ export const SpotlightAndUpcoming: React.FC<SpotlightAndUpcomingProps> = ({
 
             {/* Book display stage */}
             <div className="lg:col-span-5 flex justify-center">
-              <div className="w-full max-w-[350px] rounded-sm bg-[#F8F8F6] p-8 shadow-[0_32px_70px_rgba(0,0,0,0.5)]">
+              <div className="w-full max-w-[260px] sm:max-w-[340px] overflow-hidden rounded-sm bg-[#F8F8F6] p-2 shadow-[0_32px_70px_rgba(0,0,0,0.5)]">
                 <InteractiveTiltBook
                   src={spotlightBook.cover}
                   alt="This Mortal Star by Peter D. Tutty"
                   maxTilt={8}
                   glare={false}
                   onClick={() => onInspectBook(spotlightBook)}
-                  imgClassName="mix-blend-multiply"
+                  imgClassName="mix-blend-multiply scale-[1.24]"
                 />
               </div>
             </div>
@@ -120,29 +120,29 @@ export const SpotlightAndUpcoming: React.FC<SpotlightAndUpcomingProps> = ({
           />
         </div>
 
-        <div className="relative z-10 mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-28">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="relative z-10 mx-auto max-w-7xl px-5 py-16 sm:px-6 sm:py-24 lg:px-10 lg:py-28">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
             {/* Dual layered artwork */}
             <div className="lg:col-span-6">
-              <div className="grid grid-cols-12 items-center gap-5">
-                <div className="col-span-7 rounded-sm bg-[#F8F8F6] p-5 shadow-[0_24px_56px_rgba(0,0,0,0.48)] transition-transform duration-300 hover:-translate-y-1.5">
+              <div className="grid grid-cols-12 items-center gap-3.5 sm:gap-5">
+                <div className="col-span-7 overflow-hidden rounded-sm bg-[#F8F8F6] p-1.5 sm:p-2 shadow-[0_24px_56px_rgba(0,0,0,0.48)] transition-transform duration-300 hover:-translate-y-1.5">
                   <InteractiveTiltBook
                     src="/images/book-6.jpg"
                     alt="The Time Detectives Club returning adventure artwork"
                     maxTilt={7}
                     glare={false}
                     onClick={() => onInspectBook(upcomingBook)}
-                    imgClassName="mix-blend-multiply"
+                    imgClassName="mix-blend-multiply scale-[1.24]"
                   />
                 </div>
-                <div className="col-span-5 -mt-8 rounded-sm bg-[#F8F8F6] p-4 shadow-[0_24px_56px_rgba(0,0,0,0.45)] transition-transform duration-300 hover:-translate-y-1.5">
+                <div className="col-span-5 -mt-6 sm:-mt-8 overflow-hidden rounded-sm bg-[#F8F8F6] p-1.5 sm:p-2 shadow-[0_24px_56px_rgba(0,0,0,0.45)] transition-transform duration-300 hover:-translate-y-1.5">
                   <InteractiveTiltBook
                     src="/images/book-5.jpg"
                     alt="Sounds Of Silence cover"
                     maxTilt={7}
                     glare={false}
                     onClick={() => onInspectBook(upcomingBook)}
-                    imgClassName="mix-blend-multiply"
+                    imgClassName="mix-blend-multiply scale-[1.24]"
                   />
                 </div>
               </div>

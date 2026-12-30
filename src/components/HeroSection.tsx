@@ -51,29 +51,29 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       </div>
 
       {/* Main split hero */}
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-center px-6 pt-28 pb-16 lg:px-10 lg:pt-32">
-        <div className="grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-center px-5 pt-24 pb-12 sm:px-6 lg:px-10 lg:pt-32 lg:pb-16">
+        <div className="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
           {/* Left typographic anchor */}
           <div className="lg:col-span-7">
-            <p className="mb-5 text-[13px] font-medium tracking-wide text-[#D4A056]">
+            <p className="mb-4 text-[12px] sm:text-[13px] font-medium tracking-wide text-[#D4A056]">
               {SITE_META.heroKicker}
             </p>
-            <h1 className="font-display text-[clamp(2.8rem,5.4vw,4.9rem)] font-semibold leading-[1.04] tracking-tight text-white">
+            <h1 className="font-display text-[clamp(2.55rem,5.4vw,4.9rem)] font-semibold leading-[1.05] tracking-tight text-white">
               Discover the World of{' '}
               <span className="italic font-medium text-[#E5C185]">Peter D. Tutty</span>
             </h1>
-            <p className="mt-4 font-display text-[clamp(1.4rem,2.4vw,2rem)] font-medium text-[#DCE2DF]">
+            <p className="mt-3.5 font-display text-[clamp(1.3rem,2.4vw,2rem)] font-medium text-[#DCE2DF]">
               {SITE_META.heroSubtitle}
             </p>
-            <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-[#C6CEC9]">
+            <p className="mt-4 max-w-xl text-[15px] sm:text-[16px] leading-relaxed text-[#C6CEC9]">
               {SITE_META.heroLead}
             </p>
 
             {/* Primary & secondary actions */}
-            <div className="mt-9 flex flex-wrap items-center gap-4">
+            <div className="mt-7 sm:mt-9 flex flex-wrap items-center gap-3 sm:gap-4">
               <a
                 href="#books"
-                className="group inline-flex items-center gap-2.5 rounded-sm bg-[#C88A3B] px-7 py-3.5 text-[14px] font-semibold tracking-wide text-[#0B1110] transition-all duration-200 hover:bg-[#D99D4E] hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(200,138,59,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white whitespace-nowrap shrink-0"
+                className="group inline-flex flex-1 sm:flex-none justify-center items-center gap-2 rounded-sm bg-[#C88A3B] px-5 sm:px-7 py-3 sm:py-3.5 text-[13.5px] sm:text-[14px] font-semibold tracking-wide text-[#0B1110] transition-all duration-200 hover:bg-[#D99D4E] hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(200,138,59,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white whitespace-nowrap shrink-0"
               >
                 Explore the Books
                 <ArrowDownRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
@@ -82,16 +82,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <button
                 type="button"
                 onClick={onOpenSamplePdf}
-                className="inline-flex items-center gap-2.5 rounded-sm border border-white/25 bg-white/5 px-6 py-3.5 text-[14px] font-medium text-[#F7F7F5] backdrop-blur-sm transition-all duration-200 hover:border-[#C88A3B] hover:bg-white/10 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C88A3B] whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex flex-1 sm:flex-none justify-center items-center gap-2 rounded-sm border border-white/25 bg-white/5 px-5 sm:px-6 py-3 sm:py-3.5 text-[13.5px] sm:text-[14px] font-medium text-[#F7F7F5] backdrop-blur-sm transition-all duration-200 hover:border-[#C88A3B] hover:bg-white/10 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C88A3B] whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <BookOpen className="h-4 w-4 text-[#D4A056]" />
-                Read Sydney Sample
+                Read Sample
               </button>
 
               <button
                 type="button"
                 onClick={onOpenTrailer}
-                className="editorial-link ml-1 inline-flex items-center gap-2 py-2 text-[14px] font-medium text-[#E5E8E5] transition-colors hover:text-[#E5C185] whitespace-nowrap shrink-0 cursor-pointer"
+                className="editorial-link ml-1 inline-flex items-center gap-2 py-2 text-[13.5px] sm:text-[14px] font-medium text-[#E5E8E5] transition-colors hover:text-[#E5C185] whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Play className="h-3.5 w-3.5 fill-current" />
                 Watch Book Trailer
@@ -99,7 +99,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
 
             {/* Quiet unboxed metadata line */}
-            <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-white/12 pt-6 text-[13px] text-[#AEB8B2] tabular-nums">
+            <div className="mt-8 sm:mt-10 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-white/12 pt-5 text-[12px] sm:text-[13px] text-[#AEB8B2] tabular-nums">
               <span>Latest Pre-Order: Sydney (1833)</span>
               <span aria-hidden="true">·</span>
               <span>4.5 / 5 Reader Rating</span>
@@ -110,7 +110,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
           {/* Right flagship book showcase */}
           <div className="lg:col-span-5 flex flex-col items-center lg:items-end">
-            <div className="relative w-full max-w-[330px] sm:max-w-[360px]">
+            <div className="relative w-full max-w-[235px] sm:max-w-[330px] lg:max-w-[360px]">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -inset-6 rounded-full bg-[#C88A3B]/12 blur-3xl"

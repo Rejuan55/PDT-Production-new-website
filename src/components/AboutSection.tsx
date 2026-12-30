@@ -15,9 +15,9 @@ export const AboutSection: React.FC = () => {
       id="about"
       className="bg-editorial-linen relative overflow-hidden text-[#141918] border-y border-[#141918]/10"
     >
-      <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-6 sm:py-24 lg:px-10 lg:py-32">
         {/* Top split: Offset-framed Portrait & Story */}
-        <div className="grid grid-cols-1 items-stretch gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="grid grid-cols-1 items-stretch gap-9 sm:gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Portrait frame with architectural gold offset */}
           <div className="lg:col-span-5">
             <div className="relative h-full">
@@ -30,7 +30,7 @@ export const AboutSection: React.FC = () => {
                   src="/images/peter-d-tutty.jpg"
                   alt="Portrait of New Zealand author Peter D. Tutty"
                   referrerPolicy="no-referrer"
-                  className="h-full min-h-[420px] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  className="h-full min-h-[320px] sm:min-h-[420px] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
                 <div
                   aria-hidden="true"
@@ -110,11 +110,11 @@ export const AboutSection: React.FC = () => {
         </div>
 
         {/* Sculptural 3-column Writing Pillars row */}
-        <div className="mt-20 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="mt-14 sm:mt-20 grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-3">
           {WRITING_PILLARS.map((pillar) => (
             <div
               key={pillar.index}
-              className="group relative flex h-full flex-col justify-between overflow-hidden rounded-sm border border-[#141918]/12 bg-white/90 p-7 shadow-[0_10px_30px_rgba(15,23,21,0.05)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-[#C88A3B]/70 hover:bg-white hover:shadow-[0_24px_48px_rgba(15,23,21,0.1)]"
+              className="group relative flex h-full flex-col justify-between overflow-hidden rounded-sm border border-[#141918]/12 bg-white/90 p-5 sm:p-7 shadow-[0_10px_30px_rgba(15,23,21,0.05)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-[#C88A3B]/70 hover:bg-white hover:shadow-[0_24px_48px_rgba(15,23,21,0.1)]"
             >
               <div>
                 <div className="flex items-center justify-between border-b border-[#141918]/10 pb-4">

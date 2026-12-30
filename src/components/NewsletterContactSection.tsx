@@ -60,9 +60,9 @@ export const NewsletterContactSection: React.FC = () => {
         />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
+      <div className="relative z-10 mx-auto max-w-7xl px-5 py-16 sm:px-6 sm:py-24 lg:px-10 lg:py-32">
         {/* Newsletter Band */}
-        <div className="mb-20 border-b border-white/12 pb-20">
+        <div className="mb-14 sm:mb-20 border-b border-white/12 pb-14 sm:pb-20">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-6">
               <p className="mb-3 text-[13px] font-medium tracking-wide text-[#D4A056]">
@@ -154,7 +154,7 @@ export const NewsletterContactSection: React.FC = () => {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="rounded-sm border border-white/12 bg-[#141918]/88 p-7 backdrop-blur-md sm:p-9">
+            <div className="rounded-sm border border-white/12 bg-[#141918]/88 p-5 backdrop-blur-md sm:p-9">
               {contactSubmitted ? (
                 <div className="py-8 text-center">
                   <CheckCircle2 className="mx-auto h-10 w-10 text-[#D4A056]" />
