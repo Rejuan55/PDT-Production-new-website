@@ -1,7 +1,7 @@
 import React from 'react';
 import { ExternalLink, Quote } from 'lucide-react';
 import { BookItem } from '../data/siteContent';
-import { InteractiveTiltBook } from './InteractiveTiltBook';
+import { BookHardcover } from './BookHardcover';
 
 interface SpotlightAndUpcomingProps {
   spotlightBook: BookItem;
@@ -21,17 +21,16 @@ export const SpotlightAndUpcoming: React.FC<SpotlightAndUpcomingProps> = ({
         id="spotlight"
         className="relative overflow-hidden bg-[#0E141B] text-[#F7F7F5]"
       >
-        {/* Subtle cosmic radial light */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 65% 55% at 78% 45%, rgba(62, 108, 158, 0.22), transparent 65%), radial-gradient(ellipse 45% 45% at 15% 80%, rgba(200, 138, 59, 0.08), transparent 60%)',
+              'radial-gradient(ellipse 65% 55% at 78% 45%, rgba(62, 108, 158, 0.24), transparent 65%), radial-gradient(ellipse 45% 45% at 15% 80%, rgba(200, 138, 59, 0.08), transparent 60%)',
           }}
         />
-        <div className="relative z-10 mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="relative z-10 mx-auto max-w-7xl px-5 py-16 sm:px-6 sm:py-24 lg:px-10 lg:py-32">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
             {/* Editorial copy */}
             <div className="lg:col-span-7">
               <p className="mb-3 text-[13px] font-medium tracking-wide text-[#D4A056]">
@@ -50,7 +49,6 @@ export const SpotlightAndUpcoming: React.FC<SpotlightAndUpcomingProps> = ({
                 ))}
               </div>
 
-              {/* Peter's authentic 1-star quote — clean hairline card, no thick left bar */}
               {spotlightBook.authorNote && (
                 <figure className="mt-8 rounded-sm border border-white/12 bg-white/[0.03] p-6 backdrop-blur-sm">
                   <Quote
@@ -86,16 +84,16 @@ export const SpotlightAndUpcoming: React.FC<SpotlightAndUpcomingProps> = ({
               </div>
             </div>
 
-            {/* Book display stage */}
+            {/* Clean borderless 3D hardcover book display */}
             <div className="lg:col-span-5 flex justify-center">
-              <div className="w-full max-w-[260px] sm:max-w-[340px] overflow-hidden rounded-sm bg-[#F8F8F6] p-2 shadow-[0_32px_70px_rgba(0,0,0,0.5)]">
-                <InteractiveTiltBook
+              <div className="group w-full max-w-[260px] sm:max-w-[320px]">
+                <BookHardcover
                   src={spotlightBook.cover}
                   alt="This Mortal Star by Peter D. Tutty"
-                  maxTilt={8}
-                  glare={false}
+                  interactiveTilt
+                  maxTilt={9}
                   onClick={() => onInspectBook(spotlightBook)}
-                  imgClassName="mix-blend-multiply scale-[1.24]"
+                  className="shadow-[0_36px_80px_rgba(0,0,0,0.68)]"
                 />
               </div>
             </div>
@@ -103,16 +101,15 @@ export const SpotlightAndUpcoming: React.FC<SpotlightAndUpcomingProps> = ({
         </div>
       </section>
 
-      {/* Upcoming Horizon — Currently Underway */}
+      {/* Upcoming Horizon — Currently Underway (Sounds Of Silence ONLY, crossed-out image removed!) */}
       <section className="relative overflow-hidden bg-[#121615] text-[#F7F7F5]">
-        {/* Atmospheric bookshop background from repo */}
         <div className="pointer-events-none absolute inset-0">
           <img
             src="/images/bookshop-bg.jpg"
             alt=""
             aria-hidden="true"
             referrerPolicy="no-referrer"
-            className="h-full w-full object-cover object-center opacity-18"
+            className="h-full w-full object-cover object-center opacity-16"
           />
           <div
             aria-hidden="true"
@@ -122,34 +119,22 @@ export const SpotlightAndUpcoming: React.FC<SpotlightAndUpcomingProps> = ({
 
         <div className="relative z-10 mx-auto max-w-7xl px-5 py-16 sm:px-6 sm:py-24 lg:px-10 lg:py-28">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
-            {/* Dual layered artwork */}
-            <div className="lg:col-span-6">
-              <div className="grid grid-cols-12 items-center gap-3.5 sm:gap-5">
-                <div className="col-span-7 overflow-hidden rounded-sm bg-[#F8F8F6] p-1.5 sm:p-2 shadow-[0_24px_56px_rgba(0,0,0,0.48)] transition-transform duration-300 hover:-translate-y-1.5">
-                  <InteractiveTiltBook
-                    src="/images/book-6.jpg"
-                    alt="The Time Detectives Club returning adventure artwork"
-                    maxTilt={7}
-                    glare={false}
-                    onClick={() => onInspectBook(upcomingBook)}
-                    imgClassName="mix-blend-multiply scale-[1.24]"
-                  />
-                </div>
-                <div className="col-span-5 -mt-6 sm:-mt-8 overflow-hidden rounded-sm bg-[#F8F8F6] p-1.5 sm:p-2 shadow-[0_24px_56px_rgba(0,0,0,0.45)] transition-transform duration-300 hover:-translate-y-1.5">
-                  <InteractiveTiltBook
-                    src="/images/book-5.jpg"
-                    alt="Sounds Of Silence cover"
-                    maxTilt={7}
-                    glare={false}
-                    onClick={() => onInspectBook(upcomingBook)}
-                    imgClassName="mix-blend-multiply scale-[1.24]"
-                  />
-                </div>
+            {/* Single clean borderless hardcover for Sounds Of Silence */}
+            <div className="lg:col-span-5 flex justify-center">
+              <div className="group w-full max-w-[260px] sm:max-w-[310px]">
+                <BookHardcover
+                  src={upcomingBook.cover}
+                  alt="Sounds Of Silence by Peter D. Tutty"
+                  interactiveTilt
+                  maxTilt={9}
+                  onClick={() => onInspectBook(upcomingBook)}
+                  className="shadow-[0_32px_76px_rgba(0,0,0,0.68)]"
+                />
               </div>
             </div>
 
             {/* Editorial announcement */}
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-7">
               <p className="mb-3 text-[13px] font-medium tracking-wide text-[#D4A056]">
                 Latest · Currently Underway · Experience the Journey
               </p>
@@ -159,7 +144,7 @@ export const SpotlightAndUpcoming: React.FC<SpotlightAndUpcomingProps> = ({
               <p className="mt-2 text-[14px] text-[#B8C2BD] tabular-nums">
                 Coming in 2027 · {upcomingBook.genre}
               </p>
-              <p className="mt-6 text-[16px] leading-[1.75] text-[#D7DDD9]">
+              <p className="mt-6 max-w-2xl text-[16px] leading-[1.75] text-[#D7DDD9]">
                 The Time Detectives Club returns, whisked away to an unrecognizable Sydney. As
                 they unravel the mystery of time tampering from 1833 to the present, they must
                 navigate history to save their future.

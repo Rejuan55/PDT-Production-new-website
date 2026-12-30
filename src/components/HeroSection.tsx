@@ -1,7 +1,7 @@
 import React from 'react';
-import { ArrowDownRight, Play, BookOpen } from 'lucide-react';
+import { BookOpen, ArrowDownRight, Play } from 'lucide-react';
 import { BookItem, SITE_META } from '../data/siteContent';
-import { InteractiveTiltBook } from './InteractiveTiltBook';
+import { BookHardcover } from './BookHardcover';
 
 interface HeroSectionProps {
   sydneyBook: BookItem;
@@ -110,17 +110,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
           {/* Right flagship book showcase */}
           <div className="lg:col-span-5 flex flex-col items-center lg:items-end">
-            <div className="relative w-full max-w-[235px] sm:max-w-[330px] lg:max-w-[360px]">
+            <div className="group relative w-full max-w-[235px] sm:max-w-[310px] lg:max-w-[335px]">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-6 rounded-full bg-[#C88A3B]/12 blur-3xl"
+                className="pointer-events-none absolute -inset-6 rounded-full bg-[#C88A3B]/15 blur-3xl"
               />
-              <InteractiveTiltBook
-                src="/images/sydney-cutout.png"
+              <BookHardcover
+                src={sydneyBook.cover}
                 alt="Sydney — The Time Detectives Club by Peter D. Tutty"
+                interactiveTilt
                 maxTilt={10}
                 onClick={() => onInspectBook(sydneyBook)}
-                imgClassName="drop-shadow-[0_32px_48px_rgba(0,0,0,0.68)]"
+                className="shadow-[0_32px_68px_rgba(0,0,0,0.72)]"
               />
               <div className="mt-5 flex items-center justify-between border-t border-white/12 pt-3.5 text-[13px]">
                 <div>

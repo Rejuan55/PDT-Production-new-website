@@ -9,6 +9,7 @@ import {
   X,
 } from 'lucide-react';
 import { BookItem, MS_PROJECT, SITE_META } from '../data/siteContent';
+import { BookHardcover } from './BookHardcover';
 
 interface ModalShellProps {
   open: boolean;
@@ -83,13 +84,17 @@ export const BookDetailModal: React.FC<BookDetailModalProps> = ({
   return (
     <ModalShell open={Boolean(book)} onClose={onClose} title={book.title}>
       <div className="grid grid-cols-1 gap-8 p-6 sm:p-10 md:grid-cols-12">
-        <div className="md:col-span-5 flex items-center justify-center overflow-hidden rounded-sm bg-[#F8F8F6] p-2">
-          <img
-            src={book.cover}
-            alt={`${book.title} book cover`}
-            referrerPolicy="no-referrer"
-            className="max-h-[360px] w-auto object-contain mix-blend-multiply scale-[1.22]"
-          />
+        <div className="md:col-span-5 flex items-center justify-center py-2">
+          <div className="group w-full max-w-[260px] sm:max-w-[300px]">
+            <BookHardcover
+              src={book.cover}
+              alt={`${book.title} book cover`}
+              cropMockupMargin={book.cropMockupMargin}
+              interactiveTilt
+              maxTilt={8}
+              className="shadow-[0_28px_64px_rgba(0,0,0,0.68)]"
+            />
+          </div>
         </div>
 
         <div className="md:col-span-7 flex flex-col justify-between pr-2">

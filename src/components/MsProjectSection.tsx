@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { MS_PROJECT } from '../data/siteContent';
-import { InteractiveTiltBook } from './InteractiveTiltBook';
+import { BookHardcover } from './BookHardcover';
 
 interface MsProjectSectionProps {
   onOpenMsSignup: () => void;
@@ -29,13 +29,14 @@ export const MsProjectSection: React.FC<MsProjectSectionProps> = ({
         <div className="grid grid-cols-1 items-center gap-9 sm:gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Book cover art */}
           <div className="lg:col-span-5 flex justify-center">
-            <div className="w-full max-w-[260px] sm:max-w-[340px] lg:max-w-[360px]">
-              <InteractiveTiltBook
+            <div className="group w-full max-w-[260px] sm:max-w-[320px] lg:max-w-[340px]">
+              <BookHardcover
                 src={MS_PROJECT.cover}
                 alt="My Story — A collection of life experiences from people with MS, caregivers and businesses"
+                interactiveTilt
                 maxTilt={8}
                 onClick={onOpenMsSignup}
-                imgClassName="rounded-sm shadow-[0_32px_72px_rgba(0,0,0,0.75)] ring-1 ring-[#D96B27]/25"
+                className="shadow-[0_32px_72px_rgba(0,0,0,0.75)] ring-1 ring-[#D96B27]/25"
               />
             </div>
           </div>

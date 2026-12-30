@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowUpRight, Star } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Clock, Star } from 'lucide-react';
 import { BookCategory, BookItem } from '../data/siteContent';
+import { BookHardcover } from './BookHardcover';
 
 interface LibrarySectionProps {
   books: BookItem[];
@@ -26,11 +27,11 @@ export const LibrarySection: React.FC<LibrarySectionProps> = ({ books, onInspect
   return (
     <section
       id="books"
-      className="bg-editorial-gallery relative overflow-hidden border-b border-[#141918]/10 text-[#141918] py-16 sm:py-24 lg:py-32"
+      className="bg-editorial-linen relative overflow-hidden border-b border-[#141918]/10 text-[#141918] py-16 sm:py-24 lg:py-32"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         {/* Section header */}
-        <div className="flex flex-col gap-6 border-b border-[#141918]/14 pb-7 sm:pb-10 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
+        <div className="flex flex-col gap-6 border-b border-[#141918]/12 pb-7 sm:pb-10 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
           <div className="max-w-2xl">
             <p className="mb-2 text-[12px] sm:text-[13px] font-medium tracking-wide text-[#8A5312]">
               Latest Book Release · Complete Bibliography
@@ -50,7 +51,7 @@ export const LibrarySection: React.FC<LibrarySectionProps> = ({ books, onInspect
             <div
               role="tablist"
               aria-label="Filter books by genre"
-              className="inline-flex min-w-max items-center gap-1 rounded-sm border border-[#141918]/12 bg-white/80 p-1 shadow-[0_6px_18px_rgba(15,23,21,0.06)] backdrop-blur-sm"
+              className="inline-flex min-w-max items-center gap-1 rounded-full border border-[#141918]/12 bg-white/85 p-1 shadow-[0_6px_18px_rgba(15,23,21,0.05)] backdrop-blur-sm"
             >
               {FILTER_TABS.map((tab) => {
                 const isActive = activeCategory === tab.value;
@@ -61,7 +62,7 @@ export const LibrarySection: React.FC<LibrarySectionProps> = ({ books, onInspect
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveCategory(tab.value)}
-                    className={`whitespace-nowrap shrink-0 rounded-sm px-3 sm:px-3.5 py-2 text-[12.5px] sm:text-[13px] font-medium transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A5312] ${
+                    className={`whitespace-nowrap shrink-0 rounded-full px-3.5 sm:px-4 py-2 text-[12.5px] sm:text-[13px] font-medium transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A5312] ${
                       isActive
                         ? 'bg-[#141918] text-[#F7F7F5] shadow-[0_4px_12px_rgba(15,23,21,0.18)]'
                         : 'text-[#444E4B] hover:bg-black/5 hover:text-[#141918]'
@@ -75,80 +76,113 @@ export const LibrarySection: React.FC<LibrarySectionProps> = ({ books, onInspect
           </div>
         </div>
 
-        {/* 2-column mobile shelf -> 3-col tablet -> 4-col desktop */}
-        <div className="mt-8 sm:mt-12 grid grid-cols-2 gap-3.5 sm:gap-6 lg:grid-cols-3 lg:gap-7 xl:grid-cols-4">
+        {/* Clean borderless editorial bookstore grid: 2-col mobile, 3-col tablet, 4-col desktop */}
+        <div className="mt-10 sm:mt-14 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-7 sm:gap-y-12 lg:grid-cols-3 lg:gap-x-8 xl:grid-cols-4">
           {filteredBooks.map((book) => {
             const isUpcoming =
               book.status === 'Coming 2027' || book.status === 'Coming 2030';
             return (
-              <article
-                key={book.id}
-                onClick={() => onInspectBook(book)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    onInspectBook(book);
-                  }
-                }}
-                tabIndex={0}
-                role="button"
-                aria-label={`View details for ${book.title}`}
-                className="group flex h-full flex-col cursor-pointer overflow-hidden rounded-sm border border-[#141918]/12 bg-white shadow-[0_8px_24px_rgba(15,23,21,0.06)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#C88A3B]/80 hover:shadow-[0_24px_48px_rgba(15,23,21,0.14)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A5312]"
-              >
-                {/* Warm museum plinth stage — scaled cleanly to eliminate baked-in white margins */}
-                <div
-                  className="book-sheen relative flex aspect-[4/5] w-full items-center justify-center overflow-hidden p-1.5 sm:p-2"
-                  style={{
-                    background:
-                      'radial-gradient(circle at 50% 42%, #ffffff 0%, #f6f4ee 65%, #ebe7dc 100%)',
-                  }}
+              <article key={book.id} className="group flex h-full flex-col">
+                {/* Realistic 3D hardcover sitting directly on the clean backdrop */}
+                <button
+                  type="button"
+                  onClick={() => onInspectBook(book)}
+                  aria-label={`Inspect ${book.displayTitle || book.title}`}
+                  className="block w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8A5312] rounded-r-[6px] cursor-pointer"
                 >
-                  <img
+                  <BookHardcover
                     src={book.cover}
                     alt={`${book.title} book cover`}
-                    referrerPolicy="no-referrer"
-                    className="h-full w-full object-contain mix-blend-multiply scale-[1.28] sm:scale-[1.32] transition-transform duration-500 ease-out group-hover:scale-[1.38]"
+                    cropMockupMargin={book.cropMockupMargin}
+                    className="group-hover:-translate-y-2 group-hover:shadow-[0_24px_46px_-10px_rgba(12,18,16,0.44),0_8px_18px_-4px_rgba(12,18,16,0.2)]"
                   />
+                </button>
 
-                  {/* Slide-up obsidian action bar on desktop hover */}
-                  <div className="pointer-events-none hidden sm:flex absolute inset-x-0 bottom-0 translate-y-full items-center justify-between bg-[#0E1513]/94 px-4 py-3 text-[12.5px] font-medium text-[#F7F7F5] transition-transform duration-300 ease-out group-hover:translate-y-0">
-                    <span>{isUpcoming ? 'Preview Upcoming Title' : 'View Book Details'}</span>
-                    <ArrowUpRight className="h-4 w-4 text-[#E5C185]" />
-                  </div>
-                </div>
+                {/* Editorial metadata matching the reference screenshot */}
+                <div className="mt-4 sm:mt-5 flex flex-1 flex-col">
+                  <p className="text-[11px] sm:text-[12px] font-medium text-[#6B645A] line-clamp-1">
+                    {book.kickerLabel}
+                  </p>
 
-                {/* Compact crisp metadata footer */}
-                <div className="flex flex-1 flex-col justify-between border-t border-[#141918]/8 bg-white p-3.5 sm:p-5">
-                  <div>
-                    <p className="text-[10.5px] sm:text-[12px] font-medium leading-tight text-[#8A5312] line-clamp-1">
-                      {book.genre}
-                    </p>
-                    <h3 className="mt-1 sm:mt-1.5 font-display text-[17.5px] sm:text-[23px] font-semibold leading-[1.18] text-[#141918] transition-colors group-hover:text-[#8A5312] line-clamp-2">
-                      {book.title}
-                    </h3>
-                    {book.subtitle && (
-                      <p className="mt-0.5 hidden sm:block text-[13px] text-[#5C6663] line-clamp-1">
-                        {book.subtitle}
-                      </p>
-                    )}
-                  </div>
+                  <h3 className="mt-1 font-display text-[19px] sm:text-[23px] font-semibold leading-[1.15] text-[#141918] transition-colors group-hover:text-[#7A542E] line-clamp-2">
+                    <button
+                      type="button"
+                      onClick={() => onInspectBook(book)}
+                      className="text-left cursor-pointer focus-visible:outline-none"
+                    >
+                      {book.displayTitle || book.title}
+                    </button>
+                  </h3>
 
-                  <div className="mt-3 sm:mt-5 flex items-center justify-between gap-2 border-t border-[#141918]/10 pt-2.5 sm:pt-3.5 text-[11.5px] sm:text-[12.5px] tabular-nums">
-                    {book.rating ? (
-                      <span className="inline-flex items-center gap-1 font-semibold text-[#141918]">
-                        <Star className="h-3 w-3 sm:h-3.5 sm:w-3.5 fill-[#C88A3B] text-[#C88A3B]" />
-                        {book.rating.toFixed(1)}
-                      </span>
-                    ) : (
-                      <span className="font-semibold text-[#8A5312] truncate">
-                        {book.status}
-                      </span>
-                    )}
+                  <p className="mt-2 hidden sm:line-clamp-3 text-[13.5px] leading-[1.58] text-[#555048]">
+                    {book.shortBlurb}
+                  </p>
 
-                    <span className="inline-flex items-center gap-0.5 sm:gap-1 font-medium text-[#4B5553] transition-colors group-hover:text-[#141918] shrink-0">
-                      {book.amazonUrl ? 'Amazon' : 'Soon'}
-                      <ArrowUpRight className="h-3 w-3 sm:h-3.5 sm:w-3.5 opacity-60 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
-                    </span>
+                  {/* Bottom aligned status/rating + Synopsis + Action pill row */}
+                  <div className="mt-auto pt-4 sm:pt-5">
+                    <div className="flex items-center justify-between gap-2 pb-3 sm:pb-3.5 text-[12px] sm:text-[13px] tabular-nums">
+                      {book.rating ? (
+                        <span className="inline-flex items-center gap-1 font-semibold text-[#141918]">
+                          <Star className="h-3.5 w-3.5 fill-[#C88A3B] text-[#C88A3B]" />
+                          {book.rating.toFixed(1)}
+                          <span className="hidden sm:inline font-normal text-[#6B645A]">
+                            / 5
+                          </span>
+                        </span>
+                      ) : (
+                        <span className="font-semibold text-[#7A542E] truncate">
+                          {book.status}
+                        </span>
+                      )}
+
+                      <button
+                        type="button"
+                        onClick={() => onInspectBook(book)}
+                        className="inline-flex items-center gap-1.5 font-medium text-[#4F4A43] transition-colors hover:text-[#141918] cursor-pointer shrink-0"
+                      >
+                        <BookOpen className="h-3.5 w-3.5" />
+                        <span className="hidden xs:inline sm:inline">Synopsis</span>
+                      </button>
+                    </div>
+
+                    {/* Full-width pill CTA + circular quick-view icon button */}
+                    <div className="flex items-center gap-2">
+                      {book.amazonUrl ? (
+                        <a
+                          href={book.amazonUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`inline-flex h-10 sm:h-11 flex-1 items-center justify-center gap-1.5 rounded-full px-3 sm:px-5 text-[12px] sm:text-[13px] font-semibold tracking-wide text-white transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap ${
+                            book.isFeatured
+                              ? 'bg-[#7A542E] hover:bg-[#664525] shadow-[0_8px_18px_rgba(122,84,46,0.25)]'
+                              : 'bg-[#141918] hover:bg-[#2A3330] shadow-[0_8px_18px_rgba(20,25,24,0.16)]'
+                          }`}
+                        >
+                          <span className="truncate">
+                            {book.status === 'Pre-Order' ? 'Buy on Amazon' : 'Buy on Amazon'}
+                          </span>
+                          <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+                        </a>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => onInspectBook(book)}
+                          className="inline-flex h-10 sm:h-11 flex-1 items-center justify-center gap-1.5 rounded-full border border-[#141918]/20 bg-[#ECEAE4] px-3 sm:px-5 text-[12px] sm:text-[13px] font-semibold text-[#3C3A36] transition-all duration-200 hover:bg-[#141918] hover:text-white hover:border-[#141918] cursor-pointer whitespace-nowrap"
+                        >
+                          <Clock className="h-3.5 w-3.5 shrink-0" />
+                          <span className="truncate">Preview {isUpcoming ? book.status.replace('Coming ', '') : 'Book'}</span>
+                        </button>
+                      )}
+
+                      <button
+                        type="button"
+                        onClick={() => onInspectBook(book)}
+                        aria-label={`Open full details for ${book.title}`}
+                        className="inline-flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full border border-[#141918]/18 bg-white/75 text-[#141918] transition-all duration-200 hover:border-[#141918] hover:bg-[#141918] hover:text-white cursor-pointer"
+                      >
+                        <BookOpen className="h-4 w-4" />
+                      </button>
+                    </div>
                   </div>
                 </div>
               </article>

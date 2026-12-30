@@ -1,7 +1,7 @@
 import React from 'react';
 import { BookOpen, Clock, Compass, ExternalLink, Play, Star } from 'lucide-react';
 import { BookItem } from '../data/siteContent';
-import { InteractiveTiltBook } from './InteractiveTiltBook';
+import { BookHardcover } from './BookHardcover';
 
 interface FeaturedReleasesProps {
   sydney: BookItem;
@@ -60,13 +60,14 @@ export const FeaturedReleases: React.FC<FeaturedReleasesProps> = ({
           <div className="mt-10 sm:mt-14 lg:mt-16 grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
             {/* Left column: 3D Floating hardcover + caption */}
             <div className="order-1 lg:col-span-4 flex flex-col items-center lg:items-start lg:pt-2">
-              <div className="w-full max-w-[225px] sm:max-w-[290px] lg:max-w-[310px] book-sheen group">
-                <InteractiveTiltBook
-                  src="/images/book-7-sydney.png"
+              <div className="w-full max-w-[225px] sm:max-w-[285px] lg:max-w-[305px] group">
+                <BookHardcover
+                  src={sydney.cover}
                   alt="Sydney — The Time Detectives Club hardcover"
+                  interactiveTilt
                   maxTilt={10}
                   onClick={() => onInspectBook(sydney)}
-                  imgClassName="rounded-sm shadow-[0_32px_80px_rgba(0,0,0,0.82)] ring-1 ring-white/15"
+                  className="shadow-[0_32px_80px_rgba(0,0,0,0.82)]"
                 />
               </div>
               <div className="mt-6 flex w-full max-w-[310px] flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-1 border-t border-white/12 pt-4 text-[13px] text-[#BFCBC5] tabular-nums">
@@ -272,13 +273,14 @@ export const FeaturedReleases: React.FC<FeaturedReleasesProps> = ({
 
             {/* Right column: 3D Floating hardcover + caption */}
             <div className="order-1 lg:order-2 lg:col-span-4 flex flex-col items-center lg:items-end lg:pt-2">
-              <div className="w-full max-w-[225px] sm:max-w-[290px] lg:max-w-[310px] book-sheen group">
-                <InteractiveTiltBook
-                  src="/images/book-4-cream.jpg"
+              <div className="w-full max-w-[225px] sm:max-w-[285px] lg:max-w-[305px] group">
+                <BookHardcover
+                  src={arrowtown.cover}
                   alt="Arrowtown — The Time Detectives Club cover"
+                  interactiveTilt
                   maxTilt={10}
                   onClick={() => onInspectBook(arrowtown)}
-                  imgClassName="rounded-sm shadow-[0_32px_80px_rgba(0,0,0,0.85)] ring-1 ring-[#D4A056]/30"
+                  className="shadow-[0_32px_80px_rgba(0,0,0,0.85)]"
                 />
               </div>
               <div className="mt-6 flex w-full max-w-[310px] flex-wrap items-center justify-center lg:justify-end gap-x-3 gap-y-1 border-t border-[#D4A056]/22 pt-4 text-[13px] text-[#E3D4BC] tabular-nums">

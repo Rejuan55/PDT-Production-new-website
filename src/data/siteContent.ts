@@ -8,12 +8,16 @@ export type BookCategory =
 export interface BookItem {
   id: string;
   title: string;
+  displayTitle?: string;
   subtitle?: string;
   series?: string;
+  kickerLabel: string;
+  shortBlurb: string;
   genre: string;
   categories: BookCategory[];
   cover: string;
-  altCover?: string;
+  cropMockupMargin?: boolean;
+  isFeatured?: boolean;
   status: 'Pre-Order' | 'Available' | 'Coming 2027' | 'Coming 2030';
   rating?: number;
   ratingNote?: string;
@@ -105,12 +109,16 @@ export const BOOKS: BookItem[] = [
   {
     id: 'sydney',
     title: 'Sydney',
+    displayTitle: 'Sydney: The Time Detectives Club',
     subtitle: 'The Time Detectives Club',
     series: 'The Time Detectives Club · Book 2',
+    kickerLabel: 'New · Time Detectives Club · Book 2',
+    shortBlurb:
+      "Back to 1833 Sydney, where a rogue plot threatens to rewrite the city's future.",
     genre: 'Fantasy / Time Travel Mystery',
     categories: ['All', 'Time Travel'],
-    cover: '/images/book-7.jpg',
-    altCover: '/images/sydney-cutout.png',
+    cover: '/assets/aistudio/Sydney_07cf4431.jpg',
+    isFeatured: true,
     status: 'Pre-Order',
     audience: 'Ages 9–14 · NZ English Edition',
     tagline: 'A twisted timeline. A dying city. Five kids with one chance to save the future.',
@@ -128,12 +136,15 @@ export const BOOKS: BookItem[] = [
   {
     id: 'arrowtown',
     title: 'Arrowtown',
+    displayTitle: 'Arrowtown: The Time Detectives Club',
     subtitle: 'The Time Detectives Club',
     series: 'The Time Detectives Club · Book 1',
+    kickerLabel: 'Time Detectives Club · Book 1',
+    shortBlurb:
+      "Four friends hurled into New Zealand's 1866 gold rush with only a time dragon as their guide.",
     genre: 'Fantasy / Time Travel Mystery',
     categories: ['All', 'Time Travel'],
-    cover: '/images/book-1.jpg',
-    altCover: '/images/book-4-cream.jpg',
+    cover: '/assets/aistudio/Arrowtown_98b59abc.jpg',
     status: 'Available',
     rating: 4.8,
     ratingNote: '37 global ratings on Amazon',
@@ -151,9 +162,12 @@ export const BOOKS: BookItem[] = [
     id: 'this-mortal-star',
     title: 'This Mortal Star',
     series: 'The Jack Parson Series · Book 1',
+    kickerLabel: 'Jack Parsons Series · Book 1',
+    shortBlurb:
+      'A witty, satirical collision of alien intervention, cosmic chaos, and very human absurdity.',
     genre: 'Sci-fi / Comedy',
     categories: ['All', 'Sci-Fi Comedy'],
-    cover: '/images/book-2.jpg',
+    cover: '/assets/aistudio/This_Mortal_Star_4907ae60.jpg',
     status: 'Available',
     rating: 3.7,
     audience: 'Adult Sci-Fi Comedy',
@@ -171,9 +185,12 @@ export const BOOKS: BookItem[] = [
     id: 'in-case-of-emergency',
     title: 'In Case Of Emergency',
     series: 'The Jack Parson Series · Book 2',
+    kickerLabel: 'Jack Parsons Series · Book 2',
+    shortBlurb:
+      'The cosmic misadventures escalate in the direct sequel to This Mortal Star.',
     genre: 'Sci-fi / Comedy',
     categories: ['All', 'Sci-Fi Comedy'],
-    cover: '/images/book-4.jpg',
+    cover: '/assets/aistudio/In_Case_Of_Emergency_8fdf043e.jpg',
     status: 'Available',
     rating: 3.7,
     audience: 'Adult Sci-Fi Comedy',
@@ -187,9 +204,13 @@ export const BOOKS: BookItem[] = [
   {
     id: 'aardvark',
     title: 'Aardvark is an Unusual Word',
+    kickerLabel: 'Best Short Stories',
+    shortBlurb:
+      'A thoughtful collection showcasing eccentric humor and sharp observations on modern life.',
     genre: 'Best Short Stories',
     categories: ['All', 'Short Stories'],
     cover: '/images/book-3.jpg',
+    cropMockupMargin: true,
     status: 'Available',
     rating: 4.1,
     audience: 'Short Fiction Collection',
@@ -204,10 +225,12 @@ export const BOOKS: BookItem[] = [
     id: 'sounds-of-silence',
     title: 'Sounds Of Silence',
     series: 'Jack Parson & Time Detectives Horizon',
+    kickerLabel: 'Sci-fi / Comedy · Coming 2027',
+    shortBlurb:
+      'Jack is back just in time to save music as timelines collide from 1833 to the present.',
     genre: 'Sci-fi / Comedy',
     categories: ['All', 'Sci-Fi Comedy', 'Upcoming'],
-    cover: '/images/book-5.jpg',
-    altCover: '/images/book-6.jpg',
+    cover: '/assets/aistudio/Sounds_of_Silence_0c650b3c.png',
     status: 'Coming 2027',
     tagline: 'Jack is back — and just in time to save music.',
     description: [
@@ -218,9 +241,12 @@ export const BOOKS: BookItem[] = [
   {
     id: 'nova',
     title: 'Nova',
+    kickerLabel: 'Standalone Fantasy · Coming 2030',
+    shortBlurb:
+      'When stars end, worlds sometimes are born anew—an ambitious standalone cosmic fantasy.',
     genre: 'Fantasy / Standalone Novel',
     categories: ['All', 'Upcoming'],
-    cover: '/images/book-8.jpg',
+    cover: '/assets/aistudio/Nova_c3f626f9.png',
     status: 'Coming 2030',
     tagline: 'When stars end, worlds sometimes are born anew.',
     description: [
